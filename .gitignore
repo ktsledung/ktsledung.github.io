@@ -1,0 +1,6 @@
+# Hồ sơ phỏng vấn: không đưa lên web
+ho-so.md
+
+# Ảnh gốc dung lượng lớn: chỉ đưa bản đã nén trong images/web
+images/*
+!images/web/

@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lê Dũng — Kiến trúc sư, Founder Haus studio</title>
+<meta name="description" content="Kiến trúc sư Lê Dũng, Founder Haus studio — thiết kế và giám sát nhà phố, biệt thự, công trình thương mại tại Hải Phòng, Hà Nội và các tỉnh lân cận. Hơn 200 công trình, hơn 30.000 m² thiết kế.">
+<style>
+  @font-face { font-family: "Madani"; src: url("fonts/Madani-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Madani"; src: url("fonts/Madani-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Madani"; src: url("fonts/Madani-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Madani"; src: url("fonts/Madani-Extra-Bold.ttf") format("truetype"); font-weight: 800; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Madani"; src: url("fonts/Madani-Oblique.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Madani"; src: url("fonts/Madani-Medium-Oblique.ttf") format("truetype"); font-weight: 500; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Madani"; src: url("fonts/Madani-Bold-Oblique.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f4f4f3;
+    --ink: #2a2a2a;
+    --ink-2: #5c5c5c;
+    --ink-3: #8a8a8a;
+    --line: #e4e4e2;
+    --accent: #e8641b;
+    --accent-ink: #c4500f;
+    --wrap: 1180px;
+    --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Madani", "Segoe UI", system-ui, sans-serif;
+    font-size: 17px; line-height: 1.65; font-weight: 400;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+  .display { font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+  .bold-i { font-weight: 700; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2);
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--accent); }
+  h2.title { font-size: clamp(30px, 4.4vw, 52px); margin: 14px 0 0; }
+  .accent { color: var(--accent); }
+  section { padding: clamp(72px, 10vw, 128px) 0; scroll-margin-top: 68px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 15px 26px; border-radius: 999px; font-weight: 500; font-size: 16px;
+    border: 1.5px solid var(--ink); transition: background .2s, color .2s, border-color .2s;
+  }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
+  .btn-ghost:hover { background: var(--ink); color: #fff; }
+  .btn svg { width: 18px; height: 18px; }
+
+  /* Header */
+  header.site {
+    position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+  }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .logo { font-size: 22px; }
+  .logo { display: flex; align-items: center; }
+  .logo-text span { color: var(--accent); }
+  .logo-img { height: 40px; width: auto; }
+  footer.site .foot-logo { height: 28px; width: auto; }
+  .logo .logo-text { display: none; }
+  .logo.no-img .logo-img { display: none; }
+  .logo.no-img .logo-text { display: inline; }
+  nav.main { display: flex; gap: 32px; font-size: 15px; color: var(--ink-2); }
+  nav.main a:hover { color: var(--accent); }
+  header.site .btn { padding: 10px 20px; font-size: 14px; }
+
+  /* Hero */
+  .hero { padding: clamp(48px, 7vw, 96px) 0 clamp(64px, 8vw, 104px); }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .hero h1 { font-size: clamp(42px, 6.4vw, 88px); margin: 18px 0 0; }
+  .hero h1 .accent { display: block; font-size: .72em; margin-top: .18em; }
+  .hero .role { margin: 22px 0 0; font-size: clamp(18px, 1.8vw, 21px); color: var(--ink-2); max-width: 34ch; }
+  .hero .role strong { color: var(--ink); font-weight: 500; }
+  .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .portrait { position: relative; }
+  .portrait::before {
+    content: ""; position: absolute; inset: 24px -18px -18px 24px; border: 2px solid var(--accent); z-index: 0;
+  }
+  .ph {
+    position: relative; z-index: 1; background: var(--bg-soft); overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .ph .ph-label {
+    position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center;
+    padding: 20px; font-size: 14px; color: var(--ink-3);
+    background: repeating-linear-gradient(135deg, #f4f4f3 0 14px, #eeeeec 14px 28px);
+  }
+  .ph.missing .ph-label { display: flex; }
+  .ph.missing img { display: none; }
+  .portrait .ph { aspect-ratio: 4 / 5; }
+  .portrait .tag {
+    position: absolute; z-index: 2; left: -18px; bottom: 28px; background: var(--ink); color: #fff;
+    padding: 14px 18px; font-size: 14px; line-height: 1.35;
+  }
+  .portrait .tag b { display: block; font-size: 22px; font-weight: 800; color: var(--accent); }
+
+  /* Stats */
+  .stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 0; }
+  .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat { padding: 40px 24px; border-left: 1px solid var(--line); }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat .num { font-size: clamp(38px, 4.6vw, 60px); }
+  .stat .num sup { font-size: .5em; color: var(--accent); vertical-align: top; position: relative; top: .25em; margin-left: 2px; }
+  .stat p { margin: 6px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+
+  /* About */
+  .about .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 96px); }
+  .about blockquote {
+    margin: 28px 0 0; padding-left: 20px; border-left: 3px solid var(--accent);
+    font-size: clamp(19px, 2vw, 23px); line-height: 1.5; font-weight: 700;
+  }
+  .about .lead { font-size: 18px; color: var(--ink-2); margin: 0 0 28px; }
+  .pillars { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .pillar { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+  .pillar .n { font-size: 15px; font-weight: 700; color: var(--accent); padding-top: 4px; }
+  .pillar h3 { margin: 0; font-size: 21px; font-weight: 700; }
+  .pillar p { margin: 6px 0 0; color: var(--ink-2); font-size: 16px; }
+
+  /* Project */
+  .project { background: var(--bg-soft); }
+  .project-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+  .project-head h2 { font-size: clamp(44px, 7vw, 88px); margin: 14px 0 0; }
+  .project-head p { margin: 0; color: var(--ink-2); max-width: 36ch; }
+  .gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; margin-top: 44px; height: clamp(380px, 52vw, 640px); }
+  .gallery .ph:first-child { grid-row: 1 / 3; }
+  .project-body { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); margin-top: 56px; }
+  .facts { margin: 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #d9d9d6; }
+  .facts div { padding: 16px 0; border-bottom: 1px solid #d9d9d6; }
+  .facts div:nth-child(odd) { padding-right: 16px; }
+  .facts dt { font-size: 13px; color: var(--ink-3); letter-spacing: .04em; }
+  .facts dd { margin: 2px 0 0; font-size: 18px; font-weight: 500; }
+  .facts dd.big { font-size: 26px; font-weight: 800; color: var(--accent); }
+  .story h3 { font-size: 15px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+  .story p { margin: 0 0 32px; font-size: 18px; }
+  .story ul { list-style: none; margin: 0; padding: 0; }
+  .story li { position: relative; padding: 0 0 16px 30px; }
+  .story li::before { content: ""; position: absolute; left: 0; top: .72em; width: 16px; height: 2px; background: var(--accent); }
+
+  /* Services */
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 48px; border-top: 1px solid var(--line); }
+  .svc { padding: 32px 28px 32px 0; border-bottom: 1px solid var(--line); }
+  .svc + .svc { padding-left: 28px; border-left: 1px solid var(--line); }
+  .svc h3 { margin: 0 0 10px; font-size: 22px; font-weight: 700; }
+  .svc p { margin: 0; color: var(--ink-2); font-size: 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip { font-size: 14px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); }
+
+  /* Audience */
+  .audience { background: var(--ink); color: #fff; }
+  .audience .eyebrow { color: #bdbdbd; }
+  .aud-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; }
+  .aud { padding: 28px 24px; border: 1px solid #444; display: flex; flex-direction: column; gap: 10px; min-height: 220px; }
+  .aud.prio { border-color: var(--accent); background: rgba(232,100,27,.08); }
+  .aud .k { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #9a9a9a; }
+  .aud.prio .k { color: var(--accent); }
+  .aud h3 { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 700; }
+  .aud p { margin: auto 0 0; color: #bdbdbd; font-size: 15px; line-height: 1.5; }
+
+  /* Profile */
+  .profile .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); }
+  .timeline { list-style: none; margin: 32px 0 0; padding: 0; border-left: 2px solid var(--line); }
+  .timeline li { position: relative; padding: 0 0 28px 28px; }
+  .timeline li::before { content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); }
+  .timeline .yr { font-size: 14px; font-weight: 700; color: var(--accent); }
+  .timeline h3 { margin: 2px 0 0; font-size: 19px; font-weight: 500; }
+  .timeline p { margin: 2px 0 0; color: var(--ink-2); font-size: 15px; }
+  .skill-group { margin-top: 32px; }
+  .skill-group + .skill-group { margin-top: 28px; }
+  .skill-group h3 { margin: 0; font-size: 14px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  .lang { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .lang div { padding: 18px; background: var(--bg-soft); }
+  .lang b { display: block; font-size: 20px; font-weight: 700; }
+  .lang span { font-size: 14px; color: var(--ink-2); }
+
+  /* Contact */
+  .contact { border-top: 1px solid var(--line); }
+  .contact .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 6vw, 96px); align-items: end; }
+  .contact h2 { font-size: clamp(40px, 6.4vw, 80px); margin: 14px 0 0; }
+  .contact .lead { margin: 20px 0 0; color: var(--ink-2); font-size: 18px; max-width: 40ch; }
+  .channels { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .channel { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line); transition: padding .2s, color .2s; }
+  .channel:hover { color: var(--accent); padding-left: 8px; }
+  .channel small { display: block; font-size: 13px; color: var(--ink-3); letter-spacing: .06em; }
+  .channel strong { font-size: clamp(18px, 2vw, 22px); font-weight: 500; word-break: break-word; }
+  .channel .arr { font-size: 22px; color: var(--accent); flex: none; }
+  .channel-multi:hover { color: inherit; padding-left: 0; }
+  .channel-multi strong { display: flex; flex-wrap: wrap; column-gap: 12px; }
+  .channel-multi a:hover { color: var(--accent); }
+  .channel-multi .sep { color: var(--ink-3); }
+
+  footer.site { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 14px; }
+  footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* Chữ mô tả: nghiêng */
+  .hero .role, .lead, .about blockquote, .pillar p, .project-head p, .story p, .story li,
+  .svc p, .aud p, .timeline p, .stat p, .lang span, .portrait .tag, .ph .ph-label { font-style: italic; }
+  .about blockquote { font-weight: 500; }
+
+  /* Mobile sticky contact bar */
+  .mbar { display: none; }
+
+  @media (max-width: 960px) {
+    nav.main { display: none; }
+    .hero .wrap, .about .wrap, .project-body, .profile .wrap, .contact .wrap { grid-template-columns: 1fr; }
+    .portrait { max-width: 440px; margin-right: 18px; }
+    .stats .wrap { grid-template-columns: 1fr 1fr; }
+    .stat { padding: 28px 16px; }
+    .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .services-grid { grid-template-columns: 1fr; }
+    .svc, .svc + .svc { padding: 26px 0; border-left: 0; }
+    .aud-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; padding-bottom: 72px; }
+    header.site .btn { display: none; }
+    .hero .cta .btn { flex: 1 1 100%; }
+    .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; height: auto; }
+    .gallery .ph:first-child { grid-column: 1 / 3; grid-row: auto; aspect-ratio: 4 / 3; }
+    .gallery .ph { aspect-ratio: 1; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .aud-grid { grid-template-columns: 1fr; }
+    .aud { min-height: 0; }
+    .lang { grid-template-columns: 1fr; }
+    .mbar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line);
+    }
+    .mbar .btn { padding: 13px 10px; font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a href="#top" class="logo bold-i" aria-label="Haus studio — về đầu trang">
+      <img class="logo-img" src="images/web/logo.png" alt="Haus studio" onerror="this.parentNode.classList.add('no-img')">
+      <span class="logo-text">haus<span>.</span>studio</span>
+    </a>
+    <nav class="main" aria-label="Điều hướng chính">
+      <a href="#gioi-thieu">Giới thiệu</a>
+      <a href="#du-an">Dự án</a>
+      <a href="#dich-vu">Dịch vụ</a>
+      <a href="#ho-so">Hồ sơ</a>
+      <a href="#lien-he">Liên hệ</a>
+    </nav>
+    <a class="btn btn-primary" href="https://zalo.me/0931503611" target="_blank" rel="noopener">Nhắn Zalo</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Kiến trúc sư · Founder Haus studio</span>
+        <h1 class="display">Lê Dũng<span class="accent">Kiến tạo không gian sống.</span></h1>
+        <p class="role">Thiết kế và giám sát <strong>nhà phố, biệt thự và công trình thương mại</strong>. Kiến trúc hiện đại châu Âu, thích ứng với nắng gió Việt Nam.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://zalo.me/0931503611" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 20.5l1.6-4.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+            Trao đổi qua Zalo
+          </a>
+          <a class="btn btn-ghost" href="#du-an">Xem dự án tiêu biểu</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <div class="ph">
+          <img src="images/web/chan-dung.jpg" alt="Kiến trúc sư Lê Dũng" onerror="this.parentNode.classList.add('missing')">
+          <div class="ph-label">Ảnh chân dung<br>images/chan-dung.jpg</div>
+        </div>
+        <div class="tag"><b>Đức · Việt Nam</b>Đào tạo kiến trúc bền vững<br>tại TU Braunschweig</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" aria-label="Thành tích">
+    <div class="wrap">
+      <div class="stat"><div class="num display">200<sup>+</sup></div><p>công trình đã thiết kế từ 2021</p></div>
+      <div class="stat"><div class="num display">30.000<sup>m²</sup></div><p>tổng diện tích sàn đã thiết kế</p></div>
+      <div class="stat"><div class="num display">~100</div><p>công trình đã xây dựng hoàn thiện</p></div>
+      <div class="stat"><div class="num display">30<sup>+</sup></div><p>khách hàng quay lại hoặc giới thiệu người thân</p></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="gioi-thieu">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Triết lý</span>
+        <h2 class="title display">Nơi không gian sống chạm đến <span class="accent">bản nguyên cảm xúc.</span></h2>
+        <blockquote>Kiến tạo không gian sống hiện đại giao hòa cùng thiên nhiên — trọn vẹn công năng, đong đầy cảm xúc và tôn vinh giá trị sống của mỗi con người.</blockquote>
+      </div>
+      <div>
+        <p class="lead">Ngôn ngữ thiết kế của Haus studio kết hợp sự tinh gọn, chuẩn xác của kiến trúc hiện đại châu Âu với khí hậu Đông Nam Á, nơi nắng, gió và sự thông thoáng được ưu tiên hàng đầu.</p>
+        <div class="pillars">
+          <div class="pillar"><span class="n">01</span><div><h3>Giải mã khí hậu</h3><p>Điều hướng ánh sáng tự nhiên và gió trời để công trình "sống và thở", giảm phụ thuộc vào năng lượng nhân tạo.</p></div></div>
+          <div class="pillar"><span class="n">02</span><div><h3>Công năng trọn vẹn, thẩm mỹ vừa vặn</h3><p>Không có chi tiết thừa. Mỗi luồng giao thông, mỗi vị trí nội thất đều phục vụ sinh hoạt hằng ngày.</p></div></div>
+          <div class="pillar"><span class="n">03</span><div><h3>Kể chuyện bằng không gian</h3><p>Diễn họa chân thực giúp chủ đầu tư "nhìn" và "cảm" được công trình ngay từ phác thảo đầu tiên.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT -->
+  <section class="project" id="du-an">
+    <div class="wrap">
+      <div class="project-head">
+        <div>
+          <span class="eyebrow">Dự án tiêu biểu · 2022</span>
+          <h2 class="display">TD <span class="accent">Building</span></h2>
+        </div>
+        <p>Tổ hợp nhà cho thuê kết hợp penthouse tại Hải An, Hải Phòng. Đã hoàn thiện và đang vận hành.</p>
+      </div>
+
+      <div class="gallery">
+        <div class="ph"><img src="images/web/td-building-1.jpg" alt="TD Building — toàn cảnh mặt tiền" onerror="this.parentNode.classList.add('missing')"><div class="ph-label">Ảnh chính TD Building<br>images/td-building-1.jpg</div></div>
+        <div class="ph"><img src="images/web/td-building-2.jpg" loading="lazy" alt="TD Building — chi tiết" onerror="this.parentNode.classList.add('missing')"><div class="ph-label">images/td-building-2.jpg</div></div>
+        <div class="ph"><img src="images/web/td-building-3.jpg" loading="lazy" alt="TD Building — nội thất penthouse" onerror="this.parentNode.classList.add('missing')"><div class="ph-label">images/td-building-3.jpg</div></div>
+      </div>
+
+      <div class="project-body">
+        <dl class="facts">
+          <div><dt>Tổng diện tích sàn</dt><dd class="big">2.200 m²</dd></div>
+          <div><dt>Giá trị công trình (gồm đất)</dt><dd class="big">3 triệu USD</dd></div>
+          <div><dt>Giá trị xây dựng</dt><dd>1 triệu USD</dd></div>
+          <div><dt>Diện tích xây dựng</dt><dd>450 m²</dd></div>
+          <div><dt>Quy mô</dt><dd>6 tầng</dd></div>
+          <div><dt>Địa điểm</dt><dd>Hải An, Hải Phòng</dd></div>
+          <div><dt>Phạm vi</dt><dd>Kiến trúc · Nội thất · Giám sát</dd></div>
+          <div><dt>Trạng thái</dt><dd>Đang vận hành</dd></div>
+        </dl>
+        <div class="story">
+          <h3>Bài toán</h3>
+          <p>Chủ đầu tư có một khu đất rộng nhưng không muốn chỉ xây biệt thự để ở. Họ cần một công trình <strong>vừa tạo dòng tiền, vừa là tổ ấm</strong> cho gia đình.</p>
+          <h3>Giải pháp</h3>
+          <ul>
+            <li><strong>4 tầng dưới cho thuê</strong>, tầng 5–6 là penthouse của chủ nhà với thang máy riêng: tách bạch hoàn toàn giữa kinh doanh và sinh hoạt.</li>
+            <li><strong>Bê tông khí chưng áp</strong> cho toàn bộ công trình: giảm tải trọng, cách âm, cách nhiệt tốt, thân thiện môi trường.</li>
+            <li><strong>Pin năng lượng mặt trời</strong> cấp điện, giảm chi phí vận hành lâu dài.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="dich-vu">
+    <div class="wrap">
+      <span class="eyebrow">Dịch vụ</span>
+      <h2 class="title display">Từ phác thảo <span class="accent">đến công trình.</span></h2>
+      <div class="services-grid">
+        <div class="svc">
+          <h3>Thiết kế kiến trúc &amp; nội thất</h3>
+          <p>Phương án, diễn họa 3D và hồ sơ kỹ thuật trên nền tảng BIM (Revit).</p>
+          <div class="chips"><span class="chip">Nhà phố</span><span class="chip">Biệt thự</span><span class="chip">Căn hộ</span></div>
+        </div>
+        <div class="svc">
+          <h3>Công trình thương mại</h3>
+          <p>Lập phương án đầu tư và dòng tiền ngay từ khâu thiết kế.</p>
+          <div class="chips"><span class="chip">Nhà cho thuê</span><span class="chip">Homestay</span><span class="chip">Cà phê</span><span class="chip">Nhà hàng</span><span class="chip">Văn phòng</span></div>
+        </div>
+        <div class="svc">
+          <h3>Giám sát thi công</h3>
+          <p>Đồng hành tại công trường để công trình được xây đúng như bản vẽ.</p>
+          <div class="chips"><span class="chip">Hải Phòng</span><span class="chip">Hà Nội</span><span class="chip">Các tỉnh lân cận</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIENCE -->
+  <section class="audience">
+    <div class="wrap">
+      <span class="eyebrow">Đồng hành cùng</span>
+      <h2 class="title display">Ai nên làm việc <span class="accent">với chúng tôi?</span></h2>
+      <div class="aud-grid">
+        <div class="aud prio"><span class="k">Gia đình</span><h3>Chủ nhà muốn xây nhà phố, biệt thự</h3><p>Một tổ ấm thông thoáng, đúng nhu cầu, bền vững theo thời gian.</p></div>
+        <div class="aud prio"><span class="k">Nhà đầu tư</span><h3>Công trình tạo dòng tiền</h3><p>Nhà cho thuê, homestay, cà phê, nhà hàng — tối ưu cả công năng lẫn hiệu quả đầu tư.</p></div>
+        <div class="aud"><span class="k">Doanh nghiệp</span><h3>Văn phòng làm việc</h3><p>Không gian làm việc hiện đại, đủ sáng, đủ gió, thể hiện bản sắc doanh nghiệp.</p></div>
+        <div class="aud"><span class="k">Hợp tác</span><h3>Nhà thầu &amp; chủ đầu tư bất động sản</h3><p>Một đơn vị thiết kế tin cậy, làm việc chuyên nghiệp với hồ sơ BIM.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section class="profile" id="ho-so">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Hồ sơ</span>
+        <h2 class="title display">Hành trình <span class="accent">Việt – Đức.</span></h2>
+        <ul class="timeline">
+          <li><span class="yr">2021 – nay</span><h3>Founder &amp; Kiến trúc sư trưởng, Haus studio</h3><p>Văn phòng thiết kế tại Hải Phòng, đội ngũ 5 người.</p></li>
+          <li><span class="yr">2019 – 2020</span><h3>Văn phòng kiến trúc tại Hamburg, Đức</h3><p>Làm việc tại văn phòng của một giáo sư kiến trúc.</p></li>
+          <li><span class="yr">2016 – 2020</span><h3>TU Braunschweig, Đức</h3><p>Chuyên ngành Kiến trúc Bền vững.</p></li>
+          <li><span class="yr">2014 – 2015</span><h3>Giảng viên Revit, Trung tâm Revit Việt Nam</h3><p>Đào tạo hơn 50 học viên.</p></li>
+          <li><span class="yr">2009 – 2014</span><h3>Đại học Kiến trúc Hà Nội</h3><p>Khoa Kiến trúc Công trình.</p></li>
+        </ul>
+      </div>
+      <div>
+        <div class="skill-group" style="margin-top:0">
+          <h3>Chuyên môn</h3>
+          <div class="chips"><span class="chip">BIM</span><span class="chip">Thiết kế thụ động / thích ứng khí hậu</span><span class="chip">Vật liệu bền vững</span><span class="chip">Giám sát thi công</span><span class="chip">Phương án đầu tư &amp; dòng tiền</span></div>
+        </div>
+        <div class="skill-group">
+          <h3>Phần mềm</h3>
+          <div class="chips"><span class="chip">Revit</span><span class="chip">SketchUp</span><span class="chip">Enscape</span><span class="chip">Photoshop</span></div>
+        </div>
+        <div class="skill-group">
+          <h3>Quản lý</h3>
+          <div class="chips"><span class="chip">Quản lý dự án</span><span class="chip">Làm việc với chủ đầu tư</span><span class="chip">Dẫn dắt đội ngũ</span></div>
+        </div>
+        <div class="skill-group">
+          <h3>Ngoại ngữ</h3>
+          <div class="lang">
+            <div><b>Tiếng Đức</b><span>Chứng chỉ DSH-2</span></div>
+            <div><b>Tiếng Anh</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="lien-he">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Liên hệ</span>
+        <h2 class="display">Cùng bắt đầu <span class="accent">công trình của bạn.</span></h2>
+        <p class="lead">Gửi cho tôi vị trí khu đất và mong muốn của bạn. Haus studio nhận dự án tại Hải Phòng, Hà Nội và các tỉnh lân cận.</p>
+      </div>
+      <div class="channels">
+        <div class="channel channel-multi"><div><small>ZALO</small><strong><a href="https://zalo.me/0343404291" target="_blank" rel="noopener">0343 404 291</a><span class="sep">·</span><a href="https://zalo.me/0931503611" target="_blank" rel="noopener">0931 503 611</a></strong></div><span class="arr">→</span></div>
+        <div class="channel channel-multi"><div><small>ĐIỆN THOẠI</small><strong><a href="tel:0343404291">0343 404 291</a><span class="sep">·</span><a href="tel:0931503611">0931 503 611</a></strong></div><span class="arr">→</span></div>
+        <a class="channel" href="mailto:hausstudio.co@gmail.com"><div><small>EMAIL</small><strong>hausstudio.co@gmail.com</strong></div><span class="arr">→</span></a>
+        <a class="channel" href="https://www.facebook.com/haus.studioo" target="_blank" rel="noopener"><div><small>FACEBOOK</small><strong>facebook.com/haus.studioo</strong></div><span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <img class="foot-logo" src="images/web/logo.png" alt="Haus studio">
+    <span>© 2026 Lê Dũng · Hải Phòng, Việt Nam</span>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn btn-primary" href="https://zalo.me/0931503611" target="_blank" rel="noopener">Nhắn Zalo</a>
+  <a class="btn btn-ghost" href="tel:0931503611">Gọi ngay</a>
+</div>
+
+</body>
+</html>

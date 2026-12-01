@@ -33,7 +33,7 @@
     --ink-3: #6f6f6f;          /* captions; 4.9:1 on white */
     --line: #e4e4e2;
     --line-strong: #cfcfcc;
-    --accent-text: #c4500f;    /* brand hover orange; small orange text and button fills (4.6:1) */
+    --accent-text: #e8641b;    /* one orange everywhere, by request */
     --bar-h: 64px;
     --wrap: 1240px;
     --gut: clamp(16px, 4.2vw, 56px);
@@ -67,7 +67,7 @@
   }
   .btn:active { transform: scale(.98); }
   .btn-primary { background: var(--accent-text); border-color: var(--accent-text); color: #fff; }
-  .btn-primary:hover { background: #a8430b; border-color: #a8430b; }
+  .btn-primary:hover { background: #e8641b; border-color: #e8641b; box-shadow: 0 6px 16px -6px rgba(232,100,27,.55); }
   .btn-ghost:hover { background: var(--sc-ink); color: #fff; }
   .btn svg { width: 18px; height: 18px; flex: none; }
 
@@ -247,7 +247,7 @@
   .aud:hover { background: rgba(255,255,255,.03); }
   .aud.prio::before { content: ""; position: absolute; left: 0; top: 28px; bottom: 28px; width: 3px; background: var(--sc-accent); }
   .aud .k { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #b4b4b0; line-height: 1.5; }
-  .aud.prio .k { color: #ff9b63; }
+  .aud.prio .k { color: #e8641b; }
   .aud h3 { font-size: clamp(20px, 1.9vw, 24px); line-height: 1.35; font-weight: 700; }
   .aud p { margin: 0; color: #cfcfcb; font-size: 16px; line-height: 1.55; }
 

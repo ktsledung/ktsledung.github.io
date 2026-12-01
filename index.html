@@ -2,9 +2,14 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lê Dũng — Kiến trúc sư, Founder Haus studio</title>
 <meta name="description" content="Kiến trúc sư Lê Dũng, Founder Haus studio — thiết kế và giám sát nhà phố, biệt thự, công trình thương mại tại Hải Phòng, Hà Nội và các tỉnh lân cận. Hơn 200 công trình, hơn 30.000 m² thiết kế.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/logo.png">
+<link rel="preload" as="image" href="assets/chan-dung.webp">
+<link rel="stylesheet" href="scrollcraft.css">
+<noscript><style>[data-sc-in],[data-sc-stagger]>*,[data-sc-cue]{opacity:1!important;transform:none!important}</style></noscript>
 <style>
   @font-face { font-family: "Madani"; src: url("fonts/Madani-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
   @font-face { font-family: "Madani"; src: url("fonts/Madani-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
@@ -12,243 +17,389 @@
   @font-face { font-family: "Madani"; src: url("fonts/Madani-Extra-Bold.ttf") format("truetype"); font-weight: 800; font-style: normal; font-display: swap; }
   @font-face { font-family: "Madani"; src: url("fonts/Madani-Oblique.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
   @font-face { font-family: "Madani"; src: url("fonts/Madani-Medium-Oblique.ttf") format("truetype"); font-weight: 500; font-style: italic; font-display: swap; }
-  @font-face { font-family: "Madani"; src: url("fonts/Madani-Bold-Oblique.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Madani"; src: url("fonts/Madani-Bold-Oblique.ttf") format("truetype"); font-weight: 700; font-style: italic; font-display: swap; }
 
+  /* Brand: the six roles, taken from the current site. */
   :root {
-    --bg: #ffffff;
-    --bg-soft: #f4f4f3;
-    --ink: #2a2a2a;
-    --ink-2: #5c5c5c;
-    --ink-3: #8a8a8a;
+    --sc-canvas: #ffffff;
+    --sc-surface: #f4f4f3;
+    --sc-ink: #2a2a2a;
+    --sc-ink-soft: #5c5c5c;
+    --sc-accent: #e8641b;
+    --sc-accent-ink: #ffffff;
+    --sc-font-display: "Madani", "Segoe UI", system-ui, sans-serif;
+    --sc-font-text: "Madani", "Segoe UI", system-ui, sans-serif;
+
+    --ink-3: #6f6f6f;          /* captions; 4.9:1 on white */
     --line: #e4e4e2;
-    --accent: #e8641b;
-    --accent-ink: #c4500f;
-    --wrap: 1180px;
-    --gutter: clamp(16px, 4vw, 40px);
+    --line-strong: #cfcfcc;
+    --accent-text: #c4500f;    /* brand hover orange; small orange text and button fills (4.6:1) */
+    --bar-h: 64px;
+    --wrap: 1240px;
+    --gut: clamp(16px, 4.2vw, 56px);
+    /* Vietnamese stacks a tone mark over a circumflex (Ổ, Ấ, Ề). Display
+       leading never goes below this or the marks touch the line above. */
+    --lh-display: 1.16;
   }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font-family: "Madani", "Segoe UI", system-ui, sans-serif;
-    font-size: 17px; line-height: 1.65; font-weight: 400;
-  }
-  img { display: block; max-width: 100%; }
-  a { color: inherit; text-decoration: none; }
-  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
-  .display { font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
-  .bold-i { font-weight: 700; }
-  .eyebrow {
+
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-size: 17px; line-height: 1.68; letter-spacing: 0; }
+  a { text-decoration: none; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gut); }
+  .accent { color: var(--sc-accent); }
+  h1, h2, h3 { margin: 0; }
+  .d { font-weight: 800; letter-spacing: -0.018em; line-height: var(--lh-display); text-wrap: balance; }
+  strong { font-weight: 700; }
+
+  /* Sheet tag: the small label every drawing sheet carries in its title block. */
+  .tag {
     display: inline-flex; align-items: center; gap: 10px;
-    font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2);
+    font-size: 13px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--sc-ink-soft);
+    line-height: 1.5;
   }
-  .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--accent); }
-  h2.title { font-size: clamp(30px, 4.4vw, 52px); margin: 14px 0 0; }
-  .accent { color: var(--accent); }
-  section { padding: clamp(72px, 10vw, 128px) 0; scroll-margin-top: 68px; }
+  .tag::before { content: ""; width: 28px; height: 2px; background: var(--sc-accent); flex: none; }
+
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    padding: 15px 26px; border-radius: 999px; font-weight: 500; font-size: 16px;
-    border: 1.5px solid var(--ink); transition: background .2s, color .2s, border-color .2s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap;
+    min-height: 50px; padding: 12px 26px; border-radius: 999px; font-weight: 500; font-size: 16px; line-height: 1.3;
+    border: 1.5px solid var(--sc-ink); color: var(--sc-ink);
+    transition: background-color 160ms var(--sc-ease-out), color 160ms var(--sc-ease-out), border-color 160ms var(--sc-ease-out), transform 160ms var(--sc-ease-out);
   }
-  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn-primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
-  .btn-ghost:hover { background: var(--ink); color: #fff; }
-  .btn svg { width: 18px; height: 18px; }
+  .btn:active { transform: scale(.98); }
+  .btn-primary { background: var(--accent-text); border-color: var(--accent-text); color: #fff; }
+  .btn-primary:hover { background: #a8430b; border-color: #a8430b; }
+  .btn-ghost:hover { background: var(--sc-ink); color: #fff; }
+  .btn svg { width: 18px; height: 18px; flex: none; }
 
-  /* Header */
-  header.site {
-    position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
-  }
-  header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-  .logo { font-size: 22px; }
-  .logo { display: flex; align-items: center; }
-  .logo-text span { color: var(--accent); }
-  .logo-img { height: 40px; width: auto; }
-  footer.site .foot-logo { height: 28px; width: auto; }
-  .logo .logo-text { display: none; }
-  .logo.no-img .logo-img { display: none; }
-  .logo.no-img .logo-text { display: inline; }
-  nav.main { display: flex; gap: 32px; font-size: 15px; color: var(--ink-2); }
-  nav.main a:hover { color: var(--accent); }
-  header.site .btn { padding: 10px 20px; font-size: 14px; }
+  /* Descriptive copy is set in the brand's oblique, as on the current site. */
+  .role, .lead, blockquote, .pillar p, .peak-desc, .story p, .story li,
+  .svc p, .aud p, .timeline p, .stat p, .lang span, .cover-tag span { font-style: italic; }
 
-  /* Hero */
-  .hero { padding: clamp(48px, 7vw, 96px) 0 clamp(64px, 8vw, 104px); }
-  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
-  .hero h1 { font-size: clamp(42px, 6.4vw, 88px); margin: 18px 0 0; }
-  .hero h1 .accent { display: block; font-size: .72em; margin-top: .18em; }
-  .hero .role { margin: 22px 0 0; font-size: clamp(18px, 1.8vw, 21px); color: var(--ink-2); max-width: 34ch; }
-  .hero .role strong { color: var(--ink); font-weight: 500; }
-  .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-  .portrait { position: relative; }
-  .portrait::before {
-    content: ""; position: absolute; inset: 24px -18px -18px 24px; border: 2px solid var(--accent); z-index: 0;
+  /* ================================================== title block (nav) == */
+  .tb {
+    position: fixed; inset: 0 0 auto 0; z-index: 60; height: var(--bar-h);
+    background: rgba(255,255,255,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
   }
-  .ph {
-    position: relative; z-index: 1; background: var(--bg-soft); overflow: hidden;
-    display: flex; align-items: center; justify-content: center;
+  .tb .wrap { height: 100%; display: flex; align-items: stretch; }
+  .tb-logo { display: flex; align-items: center; padding-right: 22px; border-right: 1px solid var(--line); }
+  .tb-logo img { height: 38px; width: auto; }
+  .tb-sheet {
+    display: flex; flex-direction: column; justify-content: center; padding: 0 22px; min-width: 0;
+    border-right: 1px solid var(--line); font-size: 12px; line-height: 1.35; color: var(--ink-3); letter-spacing: .08em; text-transform: uppercase;
   }
-  .ph img { width: 100%; height: 100%; object-fit: cover; }
-  .ph .ph-label {
-    position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center;
-    padding: 20px; font-size: 14px; color: var(--ink-3);
-    background: repeating-linear-gradient(135deg, #f4f4f3 0 14px, #eeeeec 14px 28px);
-  }
-  .ph.missing .ph-label { display: flex; }
-  .ph.missing img { display: none; }
-  .portrait .ph { aspect-ratio: 4 / 5; }
-  .portrait .tag {
-    position: absolute; z-index: 2; left: -18px; bottom: 28px; background: var(--ink); color: #fff;
-    padding: 14px 18px; font-size: 14px; line-height: 1.35;
-  }
-  .portrait .tag b { display: block; font-size: 22px; font-weight: 800; color: var(--accent); }
+  .tb-sheet b { display: block; font-size: 15px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--sc-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tb-sheet b span { display: inline-block; transition: opacity 200ms var(--sc-ease-out), transform 200ms var(--sc-ease-out); }
+  .tb-sheet b span.swap { opacity: 0; transform: translateY(6px); }
+  nav.main { margin-left: auto; display: flex; align-items: center; gap: 30px; padding: 0 28px; font-size: 15px; color: var(--sc-ink-soft); }
+  nav.main a { position: relative; padding: 6px 0; transition: color 160ms var(--sc-ease-out); }
+  nav.main a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--sc-accent); transform: scaleX(0); transform-origin: left; transition: transform 220ms var(--sc-ease-out); }
+  nav.main a:hover, nav.main a[aria-current="true"] { color: var(--sc-ink); }
+  nav.main a[aria-current="true"]::after { transform: scaleX(1); }
+  .tb-cta { display: flex; align-items: center; padding-left: 22px; border-left: 1px solid var(--line); }
+  .tb-cta .btn { min-height: 42px; padding: 8px 20px; font-size: 14px; }
+  .tb-rule { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--sc-accent); transform-origin: left; transform: scaleX(var(--read, 0)); }
 
-  /* Stats */
-  .stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 0; }
+  main section[id] { scroll-margin-top: calc(var(--bar-h) + 8px); }
+
+  /* ============================================================ cover == */
+  .cover { position: relative; min-height: 100svh; padding: calc(var(--bar-h) + clamp(32px, 6vh, 72px)) 0 clamp(48px, 8vh, 96px); overflow: clip; --hp: 0; --mx: 0; --my: 0; --fy: -54px; }
+  .cover-grid { position: absolute; inset: 0; z-index: 0; pointer-events: none; color: var(--line); transform: translate3d(0, calc(var(--hp) * -18px), 0); }
+  .cover-grid svg { width: 100%; height: 100%; }
+  .cover .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(32px, 5vw, 88px); align-items: center; min-height: calc(100svh - var(--bar-h) - 140px); }
+  .cover h1 { font-size: clamp(48px, 7vw, 104px); margin-top: 20px; }
+  .cover h1 .accent { display: block; font-size: .62em; margin-top: .14em; line-height: 1.2; }
+  .role { margin: 24px 0 0; font-size: clamp(18px, 1.6vw, 21px); color: var(--sc-ink-soft); max-width: 36ch; }
+  .role strong { color: var(--sc-ink); font-weight: 500; font-style: italic; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+
+  .cover-vis { position: relative; width: 100%; max-width: 520px; justify-self: center; height: min(74svh, 680px); min-height: 440px; }
+  .cover-photo {
+    position: absolute; inset: 6% 0 12% 10%; overflow: hidden; background: #ececea;
+    box-shadow: 0 30px 60px -30px rgba(20,20,20,.45), 0 12px 24px -12px rgba(20,20,20,.25);
+    transform: translate3d(calc(var(--mx) * -6px), calc(var(--hp) * -36px + var(--my) * -4px), 0);
+  }
+  .cover-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transform: scale(calc(1.1 - var(--hp) * .1)); transform-origin: 50% 30%; }
+  .cover-frame { position: absolute; inset: calc(6% - 22px) -22px calc(12% - 22px) calc(10% - 22px); pointer-events: none; transform: translate3d(calc(var(--mx) * 10px), calc(var(--hp) * var(--fy) + var(--my) * 6px), 0); }
+  .cover-frame svg { width: 100%; height: 100%; overflow: visible; }
+  .cover-frame path { fill: none; stroke: var(--sc-accent); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1500ms var(--sc-ease-out) 200ms forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  /* Foreground plane. It starts off the frame and docks into the open corner
+     as the cover scrolls away: the same corner the logo's square sits in. */
+  .cover-tag {
+    --k: clamp(0, calc(var(--hp) / .7), 1);
+    position: absolute; left: calc(10% - 22px); bottom: calc(12% - 22px); z-index: 3;
+    width: clamp(244px, 18vw, 264px); padding: 18px 20px 20px; background: var(--sc-ink); color: #fff; font-size: 14px; line-height: 1.45;
+    box-shadow: 0 18px 36px -16px rgba(20,20,20,.55);
+    transform: translate3d(calc((1 - var(--k)) * -56px + var(--mx) * 18px), calc((1 - var(--k)) * 64px + var(--hp) * var(--fy) + var(--my) * 10px), 0);
+  }
+  .cover-tag b { display: block; font-size: 22px; font-weight: 800; color: var(--sc-accent); line-height: 1.25; margin-bottom: 4px; font-style: normal; }
+  .cover-tag span { display: block; color: #e9e9e7; }
+
+  /* ============================================================ stats == */
+  .stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
-  .stat { padding: 40px 24px; border-left: 1px solid var(--line); }
+  .stat { padding: 44px 24px 40px; border-left: 1px solid var(--line); }
   .stat:first-child { border-left: 0; padding-left: 0; }
-  .stat .num { font-size: clamp(38px, 4.6vw, 60px); }
-  .stat .num sup { font-size: .5em; color: var(--accent); vertical-align: top; position: relative; top: .25em; margin-left: 2px; }
-  .stat p { margin: 6px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+  .stat .num { font-size: clamp(40px, 4.8vw, 66px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .stat .num sup { font-size: .48em; color: var(--sc-accent); vertical-align: top; position: relative; top: .3em; margin-left: 3px; }
+  .stat p { margin: 8px 0 0; color: var(--sc-ink-soft); font-size: 15px; line-height: 1.5; max-width: 22ch; }
 
-  /* About */
-  .about .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 96px); }
-  .about blockquote {
-    margin: 28px 0 0; padding-left: 20px; border-left: 3px solid var(--accent);
-    font-size: clamp(19px, 2vw, 23px); line-height: 1.5; font-weight: 700;
+  /* ============================================================ about == */
+  .about { padding: clamp(88px, 12vw, 160px) 0 clamp(72px, 9vw, 128px); }
+  .about .wrap { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(40px, 6vw, 104px); }
+  .about h2 { font-size: clamp(32px, 4.2vw, 56px); margin-top: 18px; }
+  .about blockquote { margin: 32px 0 0; padding-left: 22px; border-left: 3px solid var(--sc-accent); font-size: clamp(19px, 1.9vw, 23px); line-height: 1.55; font-weight: 500; max-width: 34ch; }
+  .about-fig { margin: 48px 0 0; }
+  .about-fig .ph { aspect-ratio: 1 / 1; max-width: 520px; overflow: hidden; background: var(--sc-surface); }
+  .about-fig img { width: 100%; height: 106%; object-fit: cover; object-position: 50% 70%; margin-top: -1%; }
+  .about-fig figcaption, .gal figcaption { margin-top: 10px; font-size: 13px; color: var(--ink-3); letter-spacing: .04em; }
+  .lead { font-size: 18px; color: var(--sc-ink-soft); margin: 0 0 32px; max-width: 52ch; }
+  .pillars { border-top: 1px solid var(--line); }
+  .pillar { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .pillar .n { font-size: 15px; font-weight: 700; color: var(--accent-text); padding-top: 3px; }
+  .pillar h3 { font-size: 22px; font-weight: 700; line-height: 1.3; }
+  .pillar p { margin: 8px 0 0; color: var(--sc-ink-soft); font-size: 16px; max-width: 50ch; }
+
+  /* ============================================================= peak == */
+  .peak { --e: clamp(0, calc(var(--sc-p, 0) * 1.85), 1); --z: clamp(0, calc(var(--sc-p, 0) * 2.2 - 1.2), 1); }
+  .peak .sc-stage { background: var(--sc-canvas); }
+  .peak-copy { position: absolute; inset: 0; pointer-events: none; }
+  .peak-copy .wrap { position: relative; height: 100%; }
+  .peak-head { position: absolute; left: var(--gut); top: calc(var(--bar-h) + 7vh); }
+  .peak-head h2 { font-size: clamp(56px, 9.4vw, 150px); margin-top: 14px; letter-spacing: -0.03em; line-height: 1.08; }
+  .peak-desc { position: absolute; left: var(--gut); bottom: 9vh; margin: 0; max-width: 34ch; font-size: 18px; color: var(--sc-ink-soft); }
+  .peak-plate {
+    position: absolute; inset: 0; overflow: hidden; background: #1b1f24;
+    clip-path: inset(calc((1 - var(--e)) * 20%) calc((1 - var(--e)) * 5%) calc((1 - var(--e)) * 13%) calc((1 - var(--e)) * 47%));
   }
-  .about .lead { font-size: 18px; color: var(--ink-2); margin: 0 0 28px; }
-  .pillars { display: grid; gap: 0; border-top: 1px solid var(--line); }
-  .pillar { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 26px 0; border-bottom: 1px solid var(--line); }
-  .pillar .n { font-size: 15px; font-weight: 700; color: var(--accent); padding-top: 4px; }
-  .pillar h3 { margin: 0; font-size: 21px; font-weight: 700; }
-  .pillar p { margin: 6px 0 0; color: var(--ink-2); font-size: 16px; }
+  .peak-plate > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transform: scale(calc(1.16 - var(--e) * .08 - var(--z) * .08)); transform-origin: 60% 50%; }
+  .peak-scrim { position: absolute; inset: 0; background:
+      linear-gradient(180deg, rgba(18,18,18,.66) 0%, rgba(18,18,18,.18) 38%, rgba(18,18,18,0) 52%),
+      linear-gradient(0deg, rgba(18,18,18,.8) 0%, rgba(18,18,18,.45) 18%, rgba(18,18,18,0) 34%); opacity: var(--e); }
+  .peak-plate .peak-copy, .peak-plate .peak-copy * { color: #fff !important; }
+  .peak-plate .tag { color: #f1f1ef !important; }
 
-  /* Project */
-  .project { background: var(--bg-soft); }
-  .project-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
-  .project-head h2 { font-size: clamp(44px, 7vw, 88px); margin: 14px 0 0; }
-  .project-head p { margin: 0; color: var(--ink-2); max-width: 36ch; }
-  .gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; margin-top: 44px; height: clamp(380px, 52vw, 640px); }
-  .gallery .ph:first-child { grid-row: 1 / 3; }
-  .project-body { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); margin-top: 56px; }
-  .facts { margin: 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #d9d9d6; }
-  .facts div { padding: 16px 0; border-bottom: 1px solid #d9d9d6; }
-  .facts div:nth-child(odd) { padding-right: 16px; }
-  .facts dt { font-size: 13px; color: var(--ink-3); letter-spacing: .04em; }
-  .facts dd { margin: 2px 0 0; font-size: 18px; font-weight: 500; }
-  .facts dd.big { font-size: 26px; font-weight: 800; color: var(--accent); }
-  .story h3 { font-size: 15px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
-  .story p { margin: 0 0 32px; font-size: 18px; }
+  /* ========================================================== gallery == */
+  .proj { background: var(--sc-surface); padding: clamp(64px, 8vw, 112px) 0 clamp(80px, 10vw, 140px); }
+  .gal { display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; }
+  .gal figure { margin: 0; }
+  .gal .ph { overflow: hidden; background: #ddd; height: 100%; }
+  .gal img { width: 100%; height: 100%; object-fit: cover; }
+  .gal .g1 { grid-row: 1 / 3; }
+  .gal .g1 .ph { aspect-ratio: auto; height: calc(100% - 30px); }
+  .gal .g2 .ph, .gal .g3 .ph { aspect-ratio: 16 / 9; height: auto; }
+
+  .facts { margin: clamp(56px, 7vw, 96px) 0 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-strong); }
+  .facts div { padding: 18px 18px 18px 0; border-bottom: 1px solid var(--line-strong); }
+  .facts dt { font-size: 13px; color: var(--ink-3); letter-spacing: .04em; line-height: 1.5; }
+  .facts dd { margin: 4px 0 0; font-size: 18px; font-weight: 500; line-height: 1.4; }
+  .facts dd.big { font-size: clamp(26px, 2.4vw, 32px); font-weight: 800; color: var(--accent-text); line-height: 1.25; }
+
+  /* The signature: a section drawing of TD Building that builds itself as the
+     solution is read. Page-local; the engine knows nothing about it. */
+  .build { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 104px); margin-top: clamp(64px, 8vw, 112px); }
+  .draw { position: sticky; top: calc(var(--bar-h) + 32px); align-self: start; height: calc(100svh - var(--bar-h) - 64px); max-height: 640px; display: flex; align-items: center; }
+  .draw svg { width: 100%; height: 100%; overflow: visible; }
+  .draw .st { fill: none; stroke: var(--sc-ink); stroke-width: 1.6; }
+  .draw .lbl { font: 500 15px/1 "Madani", system-ui, sans-serif; fill: var(--sc-ink); }
+  .draw .lbl-a { fill: var(--accent-text); font-weight: 700; }
+  .draw .lead-ln { stroke: var(--ink-3); stroke-width: 1; }
+  .draw [data-at] { transition: opacity 420ms var(--sc-ease-out), transform 520ms var(--sc-ease-out); }
+  .draw [data-at].off { opacity: 0; transform: translateY(-26px); }
+  .draw [data-at].off.fade { transform: none; }
+  .story { padding-bottom: 12vh; }
+  .story h3 { font-size: 14px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+  .story p { margin: 0; font-size: 19px; max-width: 42ch; }
+  .story .beat { padding: 0 0 24vh; }
   .story ul { list-style: none; margin: 0; padding: 0; }
-  .story li { position: relative; padding: 0 0 16px 30px; }
-  .story li::before { content: ""; position: absolute; left: 0; top: .72em; width: 16px; height: 2px; background: var(--accent); }
+  .story li { position: relative; padding: 0 0 24vh 32px; font-size: 18px; max-width: 46ch; }
+  .story li:last-child { padding-bottom: 0; }
+  .story li::before { content: ""; position: absolute; left: 0; top: .78em; width: 18px; height: 2px; background: var(--sc-accent); }
+  .story li strong { font-style: italic; }
 
-  /* Services */
-  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 48px; border-top: 1px solid var(--line); }
-  .svc { padding: 32px 28px 32px 0; border-bottom: 1px solid var(--line); }
-  .svc + .svc { padding-left: 28px; border-left: 1px solid var(--line); }
-  .svc h3 { margin: 0 0 10px; font-size: 22px; font-weight: 700; }
-  .svc p { margin: 0; color: var(--ink-2); font-size: 16px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-  .chip { font-size: 14px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); }
+  /* =========================================================== services == */
+  .svcs { background: var(--sc-canvas); }
+  .svcs .sc-stage { display: flex; align-items: center; }
+  .rail { gap: 0; padding-left: var(--gut); align-items: stretch; }
+  .rail-lead { flex: none; width: min(38vw, 520px); padding-right: clamp(32px, 5vw, 80px); display: flex; flex-direction: column; justify-content: center; }
+  .rail-lead h2 { font-size: clamp(36px, 4.6vw, 64px); margin-top: 18px; }
+  .svc { position: relative; flex: none; width: min(34vw, 460px); padding: 40px 40px 40px 32px; border-left: 1px solid var(--line-strong); display: flex; flex-direction: column; }
+  .svc:last-child { margin-right: var(--gut); border-right: 1px solid var(--line-strong); }
+  .svc h3 { font-size: clamp(24px, 2.2vw, 30px); font-weight: 700; line-height: 1.3; max-width: 16ch; }
+  .svc p { margin: 14px 0 0; color: var(--sc-ink-soft); font-size: 17px; max-width: 34ch; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .chip { font-size: 14px; line-height: 1.4; padding: 6px 14px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--sc-ink); background: #fff; }
+  /* Sketch becomes building: the dashed construction line turns solid as the rail travels. */
+  .route { position: absolute; left: 0; right: 0; top: 0; height: 2px; }
+  .route::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, var(--line-strong) 0 8px, transparent 8px 14px); }
+  .route::after { content: ""; position: absolute; inset: 0; background: var(--sc-accent); transform-origin: left; transform: scaleX(var(--fill, 0)); }
+  .svc:nth-of-type(1) { --fill: clamp(0, calc(var(--sc-p, 0) * 3), 1); }
+  .svc:nth-of-type(2) { --fill: clamp(0, calc(var(--sc-p, 0) * 3 - 1), 1); }
+  .svc:nth-of-type(3) { --fill: clamp(0, calc(var(--sc-p, 0) * 3 - 2), 1); }
 
-  /* Audience */
-  .audience { background: var(--ink); color: #fff; }
-  .audience .eyebrow { color: #bdbdbd; }
-  .aud-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; }
-  .aud { padding: 28px 24px; border: 1px solid #444; display: flex; flex-direction: column; gap: 10px; min-height: 220px; }
-  .aud.prio { border-color: var(--accent); background: rgba(232,100,27,.08); }
-  .aud .k { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #9a9a9a; }
-  .aud.prio .k { color: var(--accent); }
-  .aud h3 { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 700; }
-  .aud p { margin: auto 0 0; color: #bdbdbd; font-size: 15px; line-height: 1.5; }
+  /* =========================================================== audience == */
+  .aud-sec { background: var(--sc-ink); color: #fff; padding: clamp(88px, 11vw, 150px) 0; }
+  .aud-sec .tag { color: #c9c9c6; }
+  .aud-sec h2 { font-size: clamp(32px, 4.4vw, 60px); margin-top: 18px; }
+  .ledger { margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid #4a4a4a; }
+  .aud { display: grid; grid-template-columns: 180px 1.1fr 1fr; gap: 12px 32px; align-items: baseline; padding: 28px 0 28px 22px; border-bottom: 1px solid #4a4a4a; position: relative; transition: background-color 200ms var(--sc-ease-out); }
+  .aud:hover { background: rgba(255,255,255,.03); }
+  .aud.prio::before { content: ""; position: absolute; left: 0; top: 28px; bottom: 28px; width: 3px; background: var(--sc-accent); }
+  .aud .k { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #b4b4b0; line-height: 1.5; }
+  .aud.prio .k { color: #ff9b63; }
+  .aud h3 { font-size: clamp(20px, 1.9vw, 24px); line-height: 1.35; font-weight: 700; }
+  .aud p { margin: 0; color: #cfcfcb; font-size: 16px; line-height: 1.55; }
 
-  /* Profile */
-  .profile .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); }
-  .timeline { list-style: none; margin: 32px 0 0; padding: 0; border-left: 2px solid var(--line); }
-  .timeline li { position: relative; padding: 0 0 28px 28px; }
-  .timeline li::before { content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); }
-  .timeline .yr { font-size: 14px; font-weight: 700; color: var(--accent); }
-  .timeline h3 { margin: 2px 0 0; font-size: 19px; font-weight: 500; }
-  .timeline p { margin: 2px 0 0; color: var(--ink-2); font-size: 15px; }
-  .skill-group { margin-top: 32px; }
-  .skill-group + .skill-group { margin-top: 28px; }
-  .skill-group h3 { margin: 0; font-size: 14px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  /* ============================================================ profile == */
+  .profile { padding: clamp(88px, 11vw, 150px) 0; }
+  .profile .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 104px); }
+  .profile h2 { font-size: clamp(32px, 4.4vw, 60px); margin-top: 18px; }
+  .timeline { position: relative; list-style: none; margin: 40px 0 0; padding: 0; }
+  .timeline::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 0; width: 2px; background: var(--line); }
+  .timeline::after { content: ""; position: absolute; left: 0; top: 6px; bottom: 0; width: 2px; background: var(--sc-accent); transform-origin: top; transform: scaleY(clamp(0, calc(var(--sc-p, 1) * 2.1 - .55), 1)); }
+  .timeline li { position: relative; padding: 0 0 30px 30px; }
+  .timeline li::before { content: ""; position: absolute; left: -5px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--sc-accent); }
+  .timeline .yr { font-size: 14px; font-weight: 700; color: var(--accent-text); line-height: 1.5; }
+  .timeline h3 { margin-top: 2px; font-size: 19px; font-weight: 500; line-height: 1.4; }
+  .timeline p { margin: 2px 0 0; color: var(--sc-ink-soft); font-size: 15px; }
+  .skill-group + .skill-group { margin-top: 32px; }
+  .skill-group h3 { font-size: 14px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); line-height: 1.5; }
   .lang { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
-  .lang div { padding: 18px; background: var(--bg-soft); }
-  .lang b { display: block; font-size: 20px; font-weight: 700; }
-  .lang span { font-size: 14px; color: var(--ink-2); }
+  .lang div { padding: 18px 20px; background: var(--sc-surface); }
+  .lang b { display: block; font-size: 20px; font-weight: 700; line-height: 1.4; }
+  .lang span { font-size: 14px; color: var(--sc-ink-soft); }
 
-  /* Contact */
-  .contact { border-top: 1px solid var(--line); }
-  .contact .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 6vw, 96px); align-items: end; }
-  .contact h2 { font-size: clamp(40px, 6.4vw, 80px); margin: 14px 0 0; }
-  .contact .lead { margin: 20px 0 0; color: var(--ink-2); font-size: 18px; max-width: 40ch; }
-  .channels { display: grid; gap: 0; border-top: 1px solid var(--line); }
-  .channel { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line); transition: padding .2s, color .2s; }
-  .channel:hover { color: var(--accent); padding-left: 8px; }
-  .channel small { display: block; font-size: 13px; color: var(--ink-3); letter-spacing: .06em; }
-  .channel strong { font-size: clamp(18px, 2vw, 22px); font-weight: 500; word-break: break-word; }
-  .channel .arr { font-size: 22px; color: var(--accent); flex: none; }
-  .channel-multi:hover { color: inherit; padding-left: 0; }
+  /* ============================================================ contact == */
+  .contact { border-top: 1px solid var(--line); padding: clamp(88px, 11vw, 150px) 0 clamp(56px, 7vw, 96px); }
+  .contact .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(40px, 6vw, 104px); align-items: end; }
+  .mark { position: relative; padding: 34px 34px 40px 40px; }
+  .mark svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .mark path { fill: none; stroke: var(--sc-accent); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1400ms var(--sc-ease-out) 150ms; }
+  .mark .sq { position: absolute; left: -12px; bottom: -12px; width: 44px; height: 44px; background: var(--sc-ink); transform: translate3d(-36px, 36px, 0); opacity: 0; transition: transform 900ms var(--sc-ease-out) 900ms, opacity 400ms var(--sc-ease-out) 900ms; }
+  .mark.sc-in path { stroke-dashoffset: 0; }
+  .mark.sc-in .sq { transform: none; opacity: 1; }
+  .contact h2 { font-size: clamp(42px, 6vw, 84px); margin-top: 18px; }
+  .contact .lead { margin: 22px 0 0; font-size: 18px; max-width: 42ch; }
+  .channels { border-top: 1px solid var(--line); }
+  .channel { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line); transition: color 160ms var(--sc-ease-out); }
+  .channel > div { transition: transform 200ms var(--sc-ease-out); }
+  a.channel:hover { color: var(--accent-text); }
+  a.channel:hover > div { transform: translateX(8px); }
+  .channel small { display: block; font-size: 13px; color: var(--ink-3); letter-spacing: .06em; line-height: 1.5; }
+  .channel strong { font-size: clamp(18px, 1.8vw, 22px); font-weight: 500; word-break: break-word; line-height: 1.45; }
+  .channel .arr { font-size: 22px; color: var(--sc-accent); flex: none; }
   .channel-multi strong { display: flex; flex-wrap: wrap; column-gap: 12px; }
-  .channel-multi a:hover { color: var(--accent); }
+  .channel-multi a { transition: color 160ms var(--sc-ease-out); }
+  .channel-multi a:hover { color: var(--accent-text); }
   .channel-multi .sep { color: var(--ink-3); }
 
   footer.site { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 14px; }
-  footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer.site .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  footer.site img { height: 28px; width: auto; }
 
-  /* Chữ mô tả: nghiêng */
-  .hero .role, .lead, .about blockquote, .pillar p, .project-head p, .story p, .story li,
-  .svc p, .aud p, .timeline p, .stat p, .lang span, .portrait .tag, .ph .ph-label { font-style: italic; }
-  .about blockquote { font-weight: 500; }
-
-  /* Mobile sticky contact bar */
   .mbar { display: none; }
 
+  /* ============================================================ tablet == */
+  @media (max-width: 1100px) {
+    nav.main { gap: 20px; padding: 0 18px; }
+    .facts { grid-template-columns: repeat(2, 1fr); }
+    .aud { grid-template-columns: 150px 1fr; }
+    .aud p { grid-column: 2; }
+  }
   @media (max-width: 960px) {
     nav.main { display: none; }
-    .hero .wrap, .about .wrap, .project-body, .profile .wrap, .contact .wrap { grid-template-columns: 1fr; }
-    .portrait { max-width: 440px; margin-right: 18px; }
+    .tb-cta { margin-left: auto; }
+    .about .wrap, .profile .wrap, .contact .wrap { grid-template-columns: 1fr; }
     .stats .wrap { grid-template-columns: 1fr 1fr; }
-    .stat { padding: 28px 16px; }
+    .stat { padding: 30px 16px; }
     .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
     .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-    .services-grid { grid-template-columns: 1fr; }
-    .svc, .svc + .svc { padding: 26px 0; border-left: 0; }
-    .aud-grid { grid-template-columns: 1fr 1fr; }
+    .about-fig { max-width: 560px; }
+  }
+
+  /* ============================================================ phone == */
+  @media (max-width: 860px) {
+    :root { --bar-h: 58px; }
+    body { font-size: 16px; }
+    .tb-logo img { height: 32px; }
+    .tb-logo { padding-right: 14px; }
+    .tb-sheet { padding: 0 14px; border-right: 0; }
+
+    .cover { min-height: 0; padding-top: calc(var(--bar-h) + 28px); }
+    .cover .wrap { grid-template-columns: 1fr; min-height: 0; gap: 40px; }
+    .cover h1 { font-size: clamp(46px, 13vw, 64px); }
+    .cover h1 .accent { font-size: .6em; }
+    .cta .btn { flex: 1 1 100%; }
+    .cover-vis { height: auto; min-height: 0; max-width: 440px; aspect-ratio: 4 / 5; margin: 0 6px 0 4px; justify-self: start; }
+    .cover-photo { inset: 0 0 0 0; }
+    .cover { --fy: -44px; }
+    .cover-frame { inset: -12px -12px -12px -12px; }
+    .cover-tag { left: -6px; bottom: -14px; width: min(66vw, 240px); padding: 14px 16px 16px; font-size: 13px; }
+    .cover-tag b { font-size: 19px; }
+
+    .peak-head { top: calc(var(--bar-h) + 4.5vh); }
+    .peak-head h2 { font-size: clamp(52px, 15.5vw, 84px); }
+    .peak-desc { bottom: auto; top: calc(var(--bar-h) + 4.5vh + 150px); font-size: 16px; right: var(--gut); }
+    .peak-plate { clip-path: inset(calc((1 - var(--e)) * 50%) calc((1 - var(--e)) * 6%) calc((1 - var(--e)) * 9%) calc((1 - var(--e)) * 6%)); }
+    .peak-scrim { background: linear-gradient(180deg, rgba(16,16,16,.84) 0%, rgba(16,16,16,.74) 34%, rgba(16,16,16,.3) 50%, rgba(16,16,16,0) 62%); }
+
+    .gal { grid-template-columns: 1fr 1fr; }
+    .gal .g1 { grid-column: 1 / 3; grid-row: auto; }
+    .gal .g1 .ph { aspect-ratio: 4 / 3; height: auto; }
+    .gal .g2 .ph, .gal .g3 .ph { aspect-ratio: 1; }
+
+    .build { grid-template-columns: 1fr; gap: 0; }
+    .draw .lbl { font-size: 20px; }
+    .draw { top: var(--bar-h); height: 340px; max-height: none; z-index: 2; background: var(--sc-surface); padding: 12px 0; margin: 0 calc(var(--gut) * -1); padding-inline: var(--gut); border-bottom: 1px solid var(--line-strong); }
+    .story { padding-top: 36px; padding-bottom: 6vh; }
+    .story .beat { padding-bottom: 14vh; }
+    .story li { padding-bottom: 14vh; font-size: 17px; }
+    .story p { font-size: 17px; }
+
+    .rail-lead { width: 84vw; padding-right: 24px; }
+    .svc { width: 80vw; padding: 32px 24px 32px 22px; }
+
+    .aud { grid-template-columns: 1fr; padding-left: 20px; gap: 8px; }
+    .aud p { grid-column: auto; }
+    .lang { grid-template-columns: 1fr; }
+    .mark { padding: 26px 22px 30px 26px; }
   }
   @media (max-width: 600px) {
-    body { font-size: 16px; padding-bottom: 72px; }
-    header.site .btn { display: none; }
-    .hero .cta .btn { flex: 1 1 100%; }
-    .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; height: auto; }
-    .gallery .ph:first-child { grid-column: 1 / 3; grid-row: auto; aspect-ratio: 4 / 3; }
-    .gallery .ph { aspect-ratio: 1; }
-    .facts { grid-template-columns: 1fr 1fr; }
-    .aud-grid { grid-template-columns: 1fr; }
-    .aud { min-height: 0; }
-    .lang { grid-template-columns: 1fr; }
+    body { padding-bottom: 76px; }
+    .tb-cta { display: none; }
+    .stat .num { font-size: clamp(34px, 10vw, 44px); }
+    .facts dd { font-size: 16px; }
     .mbar {
       display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
       padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line);
     }
-    .mbar .btn { padding: 13px 10px; font-size: 15px; }
+    .mbar .btn { padding: 10px; font-size: 15px; min-height: 48px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cover { --hp: 1 !important; --mx: 0 !important; --my: 0 !important; }
+    .cover-frame path, .mark path { animation: none; stroke-dashoffset: 0; transition: none; }
+    .mark .sq { transform: none; opacity: 1; transition: none; }
+    .draw [data-at] { transition: none; }
+    /* No lateral travel: the rail becomes a plain stack so every service is reachable. */
+    .svcs { height: auto !important; padding: clamp(72px, 9vw, 128px) 0; }
+    .svcs .sc-stage { position: static; height: auto; overflow: visible; display: block; }
+    .svcs .rail { transform: none !important; flex-direction: column; padding: 0 var(--gut); }
+    .rail-lead, .svc { width: auto; }
+    .rail-lead { padding: 0 0 32px; }
+    .svc { border-left: 0; border-top: 1px solid var(--line-strong); padding: 32px 0; }
+    .svc:last-child { margin-right: 0; border-right: 0; }
+    .route { display: none; }
   }
 </style>
 </head>
 <body>
 
-<header class="site">
+<header class="tb">
   <div class="wrap">
-    <a href="#top" class="logo bold-i" aria-label="Haus studio — về đầu trang">
-      <img class="logo-img" src="images/web/logo.png" alt="Haus studio" onerror="this.parentNode.classList.add('no-img')">
-      <span class="logo-text">haus<span>.</span>studio</span>
-    </a>
+    <a href="#top" class="tb-logo" aria-label="Haus studio — về đầu trang"><img src="assets/logo.png" alt="Haus studio" width="331" height="123"></a>
+    <div class="tb-sheet" aria-hidden="true">Lê Dũng<b><span>Haus studio</span></b></div>
     <nav class="main" aria-label="Điều hướng chính">
       <a href="#gioi-thieu">Giới thiệu</a>
       <a href="#du-an">Dự án</a>
@@ -256,18 +407,22 @@
       <a href="#ho-so">Hồ sơ</a>
       <a href="#lien-he">Liên hệ</a>
     </nav>
-    <a class="btn btn-primary" href="https://zalo.me/0931503611" target="_blank" rel="noopener">Nhắn Zalo</a>
+    <div class="tb-cta"><a class="btn btn-primary" href="https://zalo.me/0931503611" target="_blank" rel="noopener">Nhắn Zalo</a></div>
   </div>
+  <span class="tb-rule" aria-hidden="true"></span>
 </header>
 
 <main id="top">
 
-  <!-- HERO -->
-  <section class="hero">
+  <!-- COVER -->
+  <section class="cover" data-sheet="Haus studio">
+    <div class="cover-grid" aria-hidden="true">
+      <svg preserveAspectRatio="none"><defs><pattern id="g" width="96" height="96" patternUnits="userSpaceOnUse"><path d="M96 0H0V96" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#g)" opacity=".55"/></svg>
+    </div>
     <div class="wrap">
       <div>
-        <span class="eyebrow">Kiến trúc sư · Founder Haus studio</span>
-        <h1 class="display">Lê Dũng<span class="accent">Kiến tạo không gian sống.</span></h1>
+        <span class="tag">Kiến trúc sư · Founder Haus studio</span>
+        <h1 class="d">Lê Dũng<span class="accent">Kiến tạo không gian sống.</span></h1>
         <p class="role">Thiết kế và giám sát <strong>nhà phố, biệt thự và công trình thương mại</strong>. Kiến trúc hiện đại châu Âu, thích ứng với nắng gió Việt Nam.</p>
         <div class="cta">
           <a class="btn btn-primary" href="https://zalo.me/0931503611" target="_blank" rel="noopener">
@@ -277,37 +432,44 @@
           <a class="btn btn-ghost" href="#du-an">Xem dự án tiêu biểu</a>
         </div>
       </div>
-      <div class="portrait">
-        <div class="ph">
-          <img src="images/web/chan-dung.jpg" alt="Kiến trúc sư Lê Dũng" onerror="this.parentNode.classList.add('missing')">
-          <div class="ph-label">Ảnh chân dung<br>images/chan-dung.jpg</div>
+      <div class="cover-vis">
+        <div class="cover-photo">
+          <img src="assets/chan-dung.webp" width="900" height="1231" alt="Kiến trúc sư Lê Dũng" fetchpriority="high">
         </div>
-        <div class="tag"><b>Đức · Việt Nam</b>Đào tạo kiến trúc bền vững<br>tại TU Braunschweig</div>
+        <div class="cover-frame" aria-hidden="true">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M0 74 V0 H100 V100 H26"/></svg>
+        </div>
+        <p class="cover-tag"><b>Đức · Việt Nam</b><span>Đào tạo kiến trúc bền vững<br>tại TU Braunschweig</span></p>
       </div>
     </div>
   </section>
 
   <!-- STATS -->
-  <section class="stats" aria-label="Thành tích">
-    <div class="wrap">
-      <div class="stat"><div class="num display">200<sup>+</sup></div><p>công trình đã thiết kế từ 2021</p></div>
-      <div class="stat"><div class="num display">30.000<sup>m²</sup></div><p>tổng diện tích sàn đã thiết kế</p></div>
-      <div class="stat"><div class="num display">~100</div><p>công trình đã xây dựng hoàn thiện</p></div>
-      <div class="stat"><div class="num display">30<sup>+</sup></div><p>khách hàng quay lại hoặc giới thiệu người thân</p></div>
+  <section class="stats" aria-label="Thành tích" data-sheet="Thành tích">
+    <div class="wrap" data-sc-in data-sc-stagger="90">
+      <div class="stat"><div class="num"><span data-n="200">200</span><sup>+</sup></div><p>công trình đã thiết kế từ 2021</p></div>
+      <div class="stat"><div class="num"><span data-n="30000">30.000</span><sup>m²</sup></div><p>tổng diện tích sàn đã thiết kế</p></div>
+      <div class="stat"><div class="num">~<span data-n="100">100</span></div><p>công trình đã xây dựng hoàn thiện</p></div>
+      <div class="stat"><div class="num"><span data-n="30">30</span><sup>+</sup></div><p>khách hàng quay lại hoặc giới thiệu người thân</p></div>
     </div>
   </section>
 
   <!-- ABOUT -->
-  <section class="about" id="gioi-thieu">
+  <section class="about" id="gioi-thieu" data-sc-act="flow" data-sheet="Giới thiệu">
     <div class="wrap">
       <div>
-        <span class="eyebrow">Triết lý</span>
-        <h2 class="title display">Nơi không gian sống chạm đến <span class="accent">bản nguyên cảm xúc.</span></h2>
-        <blockquote>Kiến tạo không gian sống hiện đại giao hòa cùng thiên nhiên — trọn vẹn công năng, đong đầy cảm xúc và tôn vinh giá trị sống của mỗi con người.</blockquote>
+        <div data-sc-in>
+          <span class="tag">Triết lý</span>
+          <h2 class="d">Nơi không gian sống chạm đến <span class="accent">bản nguyên cảm xúc.</span></h2>
+          <blockquote>Kiến tạo không gian sống hiện đại giao hòa cùng thiên nhiên — trọn vẹn công năng, đong đầy cảm xúc và tôn vinh giá trị sống của mỗi con người.</blockquote>
+        </div>
+        <figure class="about-fig">
+          <div class="ph" data-sc-reveal="up" data-sc-reveal-at="0.06 0.24"><img src="assets/photo1.webp" width="1000" height="1000" loading="lazy" alt="Phối cảnh mặt tiền nhà ở hai tầng: khối trắng vươn ra, ốp đá sẫm màu và vách kính lớn" data-sc-parallax="-0.06"></div>
+        </figure>
       </div>
       <div>
-        <p class="lead">Ngôn ngữ thiết kế của Haus studio kết hợp sự tinh gọn, chuẩn xác của kiến trúc hiện đại châu Âu với khí hậu Đông Nam Á, nơi nắng, gió và sự thông thoáng được ưu tiên hàng đầu.</p>
-        <div class="pillars">
+        <p class="lead" data-sc-in>Ngôn ngữ thiết kế của Haus studio kết hợp sự tinh gọn, chuẩn xác của kiến trúc hiện đại châu Âu với khí hậu Đông Nam Á, nơi nắng, gió và sự thông thoáng được ưu tiên hàng đầu.</p>
+        <div class="pillars" data-sc-in data-sc-stagger="110">
           <div class="pillar"><span class="n">01</span><div><h3>Giải mã khí hậu</h3><p>Điều hướng ánh sáng tự nhiên và gió trời để công trình "sống và thở", giảm phụ thuộc vào năng lượng nhân tạo.</p></div></div>
           <div class="pillar"><span class="n">02</span><div><h3>Công năng trọn vẹn, thẩm mỹ vừa vặn</h3><p>Không có chi tiết thừa. Mỗi luồng giao thông, mỗi vị trí nội thất đều phục vụ sinh hoạt hằng ngày.</p></div></div>
           <div class="pillar"><span class="n">03</span><div><h3>Kể chuyện bằng không gian</h3><p>Diễn họa chân thực giúp chủ đầu tư "nhìn" và "cảm" được công trình ngay từ phác thảo đầu tiên.</p></div></div>
@@ -316,37 +478,88 @@
     </div>
   </section>
 
-  <!-- PROJECT -->
-  <section class="project" id="du-an">
-    <div class="wrap">
-      <div class="project-head">
-        <div>
-          <span class="eyebrow">Dự án tiêu biểu · 2022</span>
-          <h2 class="display">TD <span class="accent">Building</span></h2>
+  <!-- PROJECT · the peak. The plate grows from a framed print to full bleed;
+       the white copy inside it is the same text, revealed where the photo
+       passes over it. -->
+  <section class="peak" id="du-an" data-sc-act="pin" data-sc-span="2.6" data-sheet="Dự án">
+    <div data-sc-stage>
+      <div class="peak-copy">
+        <div class="peak-head">
+          <span class="tag">Dự án tiêu biểu · 2022</span>
+          <h2 class="d">TD <span class="accent">Building</span></h2>
         </div>
-        <p>Tổ hợp nhà cho thuê kết hợp penthouse tại Hải An, Hải Phòng. Đã hoàn thiện và đang vận hành.</p>
+        <p class="peak-desc">Tổ hợp nhà cho thuê kết hợp penthouse tại Hải An, Hải Phòng. Đã hoàn thiện và đang vận hành.</p>
+      </div>
+      <div class="peak-plate">
+        <picture>
+          <source media="(max-width: 860px)" srcset="assets/td1-tall.webp">
+          <img src="assets/td1-wide.webp" width="1800" height="1005" loading="lazy" alt="TD Building nhìn từ trên cao: sáu tầng, khung đen, lam gỗ, cây xanh trên ban công và sân thượng cỏ">
+        </picture>
+        <div class="peak-scrim" aria-hidden="true"></div>
+        <div class="peak-copy" aria-hidden="true">
+          <div class="peak-head"><span class="tag">Dự án tiêu biểu · 2022</span><p class="d" style="font-size:clamp(56px,9.4vw,150px);letter-spacing:-.03em;line-height:1.08;margin:14px 0 0" data-dup>TD Building</p></div>
+          <p class="peak-desc">Tổ hợp nhà cho thuê kết hợp penthouse tại Hải An, Hải Phòng. Đã hoàn thiện và đang vận hành.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proj" data-sheet="Dự án" aria-label="TD Building">
+    <div class="wrap">
+      <div class="gal" data-sc-act="flow">
+        <figure class="g1"><div class="ph" data-sc-reveal="up" data-sc-reveal-at="0.05 0.32"><img src="assets/td3-day.webp" width="1200" height="600" loading="lazy" alt="TD Building ban ngày: khung đen, lam gỗ và cây xanh trên các tầng"></div><figcaption>TD Building · Hải An, Hải Phòng</figcaption></figure>
+        <figure class="g2"><div class="ph" data-sc-reveal="left" data-sc-reveal-at="0.1 0.36"><img src="assets/td2-night.webp" width="1200" height="565" loading="lazy" alt="TD Building — chi tiết"></div></figure>
+        <figure class="g3"><div class="ph" data-sc-reveal="left" data-sc-reveal-at="0.16 0.42"><img src="assets/td1-gal.webp" width="1100" height="614" loading="lazy" alt="TD Building — sân thượng penthouse"></div></figure>
       </div>
 
-      <div class="gallery">
-        <div class="ph"><img src="images/web/td-building-1.jpg" alt="TD Building — toàn cảnh mặt tiền" onerror="this.parentNode.classList.add('missing')"><div class="ph-label">Ảnh chính TD Building<br>images/td-building-1.jpg</div></div>
-        <div class="ph"><img src="images/web/td-building-2.jpg" loading="lazy" alt="TD Building — chi tiết" onerror="this.parentNode.classList.add('missing')"><div class="ph-label">images/td-building-2.jpg</div></div>
-        <div class="ph"><img src="images/web/td-building-3.jpg" loading="lazy" alt="TD Building — nội thất penthouse" onerror="this.parentNode.classList.add('missing')"><div class="ph-label">images/td-building-3.jpg</div></div>
-      </div>
+      <dl class="facts" data-sc-in data-sc-stagger="60">
+        <div><dt>Tổng diện tích sàn</dt><dd class="big">2.200 m²</dd></div>
+        <div><dt>Giá trị công trình (gồm đất)</dt><dd class="big">3 triệu USD</dd></div>
+        <div><dt>Giá trị xây dựng</dt><dd>1 triệu USD</dd></div>
+        <div><dt>Diện tích xây dựng</dt><dd>450 m²</dd></div>
+        <div><dt>Quy mô</dt><dd>6 tầng</dd></div>
+        <div><dt>Địa điểm</dt><dd>Hải An, Hải Phòng</dd></div>
+        <div><dt>Phạm vi</dt><dd>Kiến trúc · Nội thất · Giám sát</dd></div>
+        <div><dt>Trạng thái</dt><dd>Đang vận hành</dd></div>
+      </dl>
 
-      <div class="project-body">
-        <dl class="facts">
-          <div><dt>Tổng diện tích sàn</dt><dd class="big">2.200 m²</dd></div>
-          <div><dt>Giá trị công trình (gồm đất)</dt><dd class="big">3 triệu USD</dd></div>
-          <div><dt>Giá trị xây dựng</dt><dd>1 triệu USD</dd></div>
-          <div><dt>Diện tích xây dựng</dt><dd>450 m²</dd></div>
-          <div><dt>Quy mô</dt><dd>6 tầng</dd></div>
-          <div><dt>Địa điểm</dt><dd>Hải An, Hải Phòng</dd></div>
-          <div><dt>Phạm vi</dt><dd>Kiến trúc · Nội thất · Giám sát</dd></div>
-          <div><dt>Trạng thái</dt><dd>Đang vận hành</dd></div>
-        </dl>
+      <div class="build">
+        <div class="draw" aria-hidden="true">
+          <svg viewBox="0 0 430 500" role="presentation">
+            <defs>
+              <pattern id="aac" width="22" height="12" patternUnits="userSpaceOnUse"><path d="M0 .5H22M0 6.5H22M.5 0V6M11.5 6V12" stroke="#b9b9b5" stroke-width="1" fill="none"/></pattern>
+              <pattern id="soil" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="#c9c9c5" stroke-width="1.2"/></pattern>
+            </defs>
+            <!-- ground: the site before anything is built -->
+            <g data-at="0" class="fade">
+              <rect x="14" y="452" width="402" height="30" fill="url(#soil)"/>
+              <path class="st" d="M14 452H416"/>
+              <path d="M40 452V430M232 452V430" stroke="#b9b9b5" stroke-dasharray="3 4"/>
+            </g>
+            <!-- floors 1-4: rental -->
+            <g data-at="0.10"><rect x="40" y="400" width="192" height="52" fill="#fff" class="st"/><path d="M58 418h34v22H58zM110 418h34v22h-34zM162 418h34v22h-34z" fill="#f4f4f3" stroke="#9a9a96"/></g>
+            <g data-at="0.15"><rect x="40" y="348" width="192" height="52" fill="#fff" class="st"/><path d="M58 366h34v22H58zM110 366h34v22h-34zM162 366h34v22h-34z" fill="#f4f4f3" stroke="#9a9a96"/></g>
+            <g data-at="0.20"><rect x="40" y="296" width="192" height="52" fill="#fff" class="st"/><path d="M58 314h34v22H58zM110 314h34v22h-34zM162 314h34v22h-34z" fill="#f4f4f3" stroke="#9a9a96"/></g>
+            <g data-at="0.25"><rect x="40" y="244" width="192" height="52" fill="#fff" class="st"/><path d="M58 262h34v22H58zM110 262h34v22h-34zM162 262h34v22h-34z" fill="#f4f4f3" stroke="#9a9a96"/></g>
+            <g data-at="0.28" class="fade"><path class="lead-ln" d="M262 348H276"/><path class="lead-ln" d="M262 244V452"/><text class="lbl" x="284" y="353">4 tầng dưới cho thuê</text></g>
+            <!-- floors 5-6: penthouse -->
+            <g data-at="0.33"><rect x="40" y="192" width="192" height="52" fill="#fdeee5" stroke="#e8641b" stroke-width="1.8"/><path d="M52 206h168v30H52z" fill="none" stroke="#e8641b" stroke-opacity=".55"/></g>
+            <g data-at="0.38"><rect x="56" y="140" width="176" height="52" fill="#fdeee5" stroke="#e8641b" stroke-width="1.8"/><path d="M68 154h152v30H68z" fill="none" stroke="#e8641b" stroke-opacity=".55"/></g>
+            <g data-at="0.41" class="fade"><path class="lead-ln" d="M262 140V244"/><path class="lead-ln" d="M262 192H276"/><text class="lbl lbl-a" x="284" y="197">tầng 5–6 là penthouse</text></g>
+            <!-- private lift -->
+            <g data-at="0.46" class="fade"><rect x="232" y="140" width="20" height="312" fill="#fff" stroke="#e8641b" stroke-width="1.6" stroke-dasharray="5 4"/><path d="M236 150h12v20h-12z" fill="#e8641b"/><text class="lbl" x="284" y="128">thang máy riêng</text><path class="lead-ln" d="M252 124H278"/></g>
+            <!-- autoclaved aerated concrete walls -->
+            <g data-at="0.62" class="fade"><rect x="41" y="141" width="14" height="310" fill="url(#aac)"/><rect x="217" y="141" width="14" height="310" fill="url(#aac)"/><rect x="57" y="141" width="174" height="10" fill="url(#aac)"/><path class="lead-ln" d="M231 300H276"/><text class="lbl" x="284" y="305">Bê tông khí chưng áp</text></g>
+            <!-- solar -->
+            <g data-at="0.80"><path d="M66 132l34-18M108 132l34-18M150 132l34-18" stroke="#2a2a2a" stroke-width="5" stroke-linecap="square"/><path d="M72 140v-10M114 140v-10M156 140v-10" stroke="#2a2a2a" stroke-width="1.5"/></g>
+            <g data-at="0.84" class="fade"><circle cx="372" cy="40" r="16" fill="none" stroke="#e8641b" stroke-width="2"/><path d="M372 12v-8M372 76v-8M344 40h-8M408 40h-8M352 20l-6-6M392 20l6-6M352 60l-6 6" stroke="#e8641b" stroke-width="2" stroke-linecap="round"/><text class="lbl lbl-a" x="200" y="104">Pin năng lượng mặt trời</text><path class="lead-ln" d="M196 100L172 116"/></g>
+          </svg>
+        </div>
         <div class="story">
-          <h3>Bài toán</h3>
-          <p>Chủ đầu tư có một khu đất rộng nhưng không muốn chỉ xây biệt thự để ở. Họ cần một công trình <strong>vừa tạo dòng tiền, vừa là tổ ấm</strong> cho gia đình.</p>
+          <div class="beat">
+            <h3>Bài toán</h3>
+            <p>Chủ đầu tư có một khu đất rộng nhưng không muốn chỉ xây biệt thự để ở. Họ cần một công trình <strong>vừa tạo dòng tiền, vừa là tổ ấm</strong> cho gia đình.</p>
+          </div>
           <h3>Giải pháp</h3>
           <ul>
             <li><strong>4 tầng dưới cho thuê</strong>, tầng 5–6 là penthouse của chủ nhà với thang máy riêng: tách bạch hoàn toàn giữa kinh doanh và sinh hoạt.</li>
@@ -358,37 +571,44 @@
     </div>
   </section>
 
-  <!-- SERVICES -->
-  <section id="dich-vu">
-    <div class="wrap">
-      <span class="eyebrow">Dịch vụ</span>
-      <h2 class="title display">Từ phác thảo <span class="accent">đến công trình.</span></h2>
-      <div class="services-grid">
-        <div class="svc">
+  <!-- SERVICES: lateral travel, sketch to building -->
+  <section class="svcs" id="dich-vu" data-sc-act="pan" data-sc-span="2.3" data-sheet="Dịch vụ">
+    <div data-sc-stage>
+      <div class="rail" data-sc-pan="0">
+        <div class="rail-lead">
+          <span class="tag">Dịch vụ</span>
+          <h2 class="d">Từ phác thảo <span class="accent">đến công trình.</span></h2>
+        </div>
+        <article class="svc">
+          <span class="route" aria-hidden="true"></span>
           <h3>Thiết kế kiến trúc &amp; nội thất</h3>
           <p>Phương án, diễn họa 3D và hồ sơ kỹ thuật trên nền tảng BIM (Revit).</p>
           <div class="chips"><span class="chip">Nhà phố</span><span class="chip">Biệt thự</span><span class="chip">Căn hộ</span></div>
-        </div>
-        <div class="svc">
+        </article>
+        <article class="svc">
+          <span class="route" aria-hidden="true"></span>
           <h3>Công trình thương mại</h3>
           <p>Lập phương án đầu tư và dòng tiền ngay từ khâu thiết kế.</p>
           <div class="chips"><span class="chip">Nhà cho thuê</span><span class="chip">Homestay</span><span class="chip">Cà phê</span><span class="chip">Nhà hàng</span><span class="chip">Văn phòng</span></div>
-        </div>
-        <div class="svc">
+        </article>
+        <article class="svc">
+          <span class="route" aria-hidden="true"></span>
           <h3>Giám sát thi công</h3>
           <p>Đồng hành tại công trường để công trình được xây đúng như bản vẽ.</p>
           <div class="chips"><span class="chip">Hải Phòng</span><span class="chip">Hà Nội</span><span class="chip">Các tỉnh lân cận</span></div>
-        </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- AUDIENCE -->
-  <section class="audience">
+  <!-- AUDIENCE: hard cut to the dark sheet -->
+  <section class="aud-sec" data-sheet="Đồng hành cùng">
     <div class="wrap">
-      <span class="eyebrow">Đồng hành cùng</span>
-      <h2 class="title display">Ai nên làm việc <span class="accent">với chúng tôi?</span></h2>
-      <div class="aud-grid">
+      <div data-sc-in>
+        <span class="tag">Đồng hành cùng</span>
+        <h2 class="d">Ai nên làm việc <span class="accent">với chúng tôi?</span></h2>
+      </div>
+      <div class="ledger" data-sc-in data-sc-stagger="90">
         <div class="aud prio"><span class="k">Gia đình</span><h3>Chủ nhà muốn xây nhà phố, biệt thự</h3><p>Một tổ ấm thông thoáng, đúng nhu cầu, bền vững theo thời gian.</p></div>
         <div class="aud prio"><span class="k">Nhà đầu tư</span><h3>Công trình tạo dòng tiền</h3><p>Nhà cho thuê, homestay, cà phê, nhà hàng — tối ưu cả công năng lẫn hiệu quả đầu tư.</p></div>
         <div class="aud"><span class="k">Doanh nghiệp</span><h3>Văn phòng làm việc</h3><p>Không gian làm việc hiện đại, đủ sáng, đủ gió, thể hiện bản sắc doanh nghiệp.</p></div>
@@ -398,11 +618,13 @@
   </section>
 
   <!-- PROFILE -->
-  <section class="profile" id="ho-so">
+  <section class="profile" id="ho-so" data-sc-act="flow" data-sheet="Hồ sơ">
     <div class="wrap">
       <div>
-        <span class="eyebrow">Hồ sơ</span>
-        <h2 class="title display">Hành trình <span class="accent">Việt – Đức.</span></h2>
+        <div data-sc-in>
+          <span class="tag">Hồ sơ</span>
+          <h2 class="d">Hành trình <span class="accent">Việt – Đức.</span></h2>
+        </div>
         <ul class="timeline">
           <li><span class="yr">2021 – nay</span><h3>Founder &amp; Kiến trúc sư trưởng, Haus studio</h3><p>Văn phòng thiết kế tại Hải Phòng, đội ngũ 5 người.</p></li>
           <li><span class="yr">2019 – 2020</span><h3>Văn phòng kiến trúc tại Hamburg, Đức</h3><p>Làm việc tại văn phòng của một giáo sư kiến trúc.</p></li>
@@ -411,8 +633,8 @@
           <li><span class="yr">2009 – 2014</span><h3>Đại học Kiến trúc Hà Nội</h3><p>Khoa Kiến trúc Công trình.</p></li>
         </ul>
       </div>
-      <div>
-        <div class="skill-group" style="margin-top:0">
+      <div data-sc-in data-sc-stagger="90">
+        <div class="skill-group">
           <h3>Chuyên môn</h3>
           <div class="chips"><span class="chip">BIM</span><span class="chip">Thiết kế thụ động / thích ứng khí hậu</span><span class="chip">Vật liệu bền vững</span><span class="chip">Giám sát thi công</span><span class="chip">Phương án đầu tư &amp; dòng tiền</span></div>
         </div>
@@ -435,19 +657,21 @@
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section class="contact" id="lien-he">
+  <!-- CONTACT: the frame closes and the square docks. The mark is complete. -->
+  <section class="contact" id="lien-he" data-sheet="Liên hệ">
     <div class="wrap">
-      <div>
-        <span class="eyebrow">Liên hệ</span>
-        <h2 class="display">Cùng bắt đầu <span class="accent">công trình của bạn.</span></h2>
+      <div class="mark" data-sc-in>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 82 V0 H100 V100 H18"/></svg>
+        <span class="sq" aria-hidden="true"></span>
+        <span class="tag">Liên hệ</span>
+        <h2 class="d">Cùng bắt đầu <span class="accent">công trình của bạn.</span></h2>
         <p class="lead">Gửi cho tôi vị trí khu đất và mong muốn của bạn. Haus studio nhận dự án tại Hải Phòng, Hà Nội và các tỉnh lân cận.</p>
       </div>
       <div class="channels">
-        <div class="channel channel-multi"><div><small>ZALO</small><strong><a href="https://zalo.me/0343404291" target="_blank" rel="noopener">0343 404 291</a><span class="sep">·</span><a href="https://zalo.me/0931503611" target="_blank" rel="noopener">0931 503 611</a></strong></div><span class="arr">→</span></div>
-        <div class="channel channel-multi"><div><small>ĐIỆN THOẠI</small><strong><a href="tel:0343404291">0343 404 291</a><span class="sep">·</span><a href="tel:0931503611">0931 503 611</a></strong></div><span class="arr">→</span></div>
-        <a class="channel" href="mailto:hausstudio.co@gmail.com"><div><small>EMAIL</small><strong>hausstudio.co@gmail.com</strong></div><span class="arr">→</span></a>
-        <a class="channel" href="https://www.facebook.com/haus.studioo" target="_blank" rel="noopener"><div><small>FACEBOOK</small><strong>facebook.com/haus.studioo</strong></div><span class="arr">→</span></a>
+        <div class="channel channel-multi"><div><small>ZALO</small><strong><a href="https://zalo.me/0343404291" target="_blank" rel="noopener">0343 404 291</a><span class="sep">·</span><a href="https://zalo.me/0931503611" target="_blank" rel="noopener">0931 503 611</a></strong></div><span class="arr" aria-hidden="true">→</span></div>
+        <div class="channel channel-multi"><div><small>ĐIỆN THOẠI</small><strong><a href="tel:0343404291">0343 404 291</a><span class="sep">·</span><a href="tel:0931503611">0931 503 611</a></strong></div><span class="arr" aria-hidden="true">→</span></div>
+        <a class="channel" href="mailto:hausstudio.co@gmail.com"><div><small>EMAIL</small><strong>hausstudio.co@gmail.com</strong></div><span class="arr" aria-hidden="true">→</span></a>
+        <a class="channel" href="https://www.facebook.com/haus.studioo" target="_blank" rel="noopener"><div><small>FACEBOOK</small><strong>facebook.com/haus.studioo</strong></div><span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -456,7 +680,7 @@
 
 <footer class="site">
   <div class="wrap">
-    <img class="foot-logo" src="images/web/logo.png" alt="Haus studio">
+    <img src="assets/logo.png" alt="Haus studio" width="331" height="123">
     <span>© 2026 Lê Dũng · Hải Phòng, Việt Nam</span>
   </div>
 </footer>
@@ -466,5 +690,102 @@
   <a class="btn btn-ghost" href="tel:0931503611">Gọi ngay</a>
 </div>
 
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+/* Page-local choreography. The engine is untouched; everything bespoke lives here. */
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var clamp = function (x, a, b) { return x < a ? a : x > b ? b : x; };
+  var root = document.documentElement;
+  var bar = document.querySelector('.tb');
+  var sheetEl = document.querySelector('.tb-sheet b span');
+  var navLinks = [].slice.call(document.querySelectorAll('nav.main a'));
+  var sheets = [].slice.call(document.querySelectorAll('[data-sheet]'));
+  var cover = document.querySelector('.cover');
+  var story = document.querySelector('.story');
+  var parts = [].slice.call(document.querySelectorAll('.draw [data-at]'));
+  var current = '';
+
+  /* --- the title block: which sheet are we on --- */
+  function sheet() {
+    var line = innerHeight * 0.38, name = sheets[0].getAttribute('data-sheet'), id = '';
+    for (var i = 0; i < sheets.length; i++) {
+      var r = sheets[i].getBoundingClientRect();
+      if (r.top <= line && r.bottom > line) { name = sheets[i].getAttribute('data-sheet'); id = sheets[i].id || ''; break; }
+    }
+    if (name !== current) {
+      current = name;
+      if (reduce) { sheetEl.textContent = name; }
+      else { sheetEl.classList.add('swap'); setTimeout(function () { sheetEl.textContent = name; sheetEl.classList.remove('swap'); }, 160); }
+      navLinks.forEach(function (a) { a.setAttribute('aria-current', a.textContent.trim() === name ? 'true' : 'false'); });
+    }
+  }
+
+  /* --- the drawing: floor by floor while the solution is read --- */
+  function draw() {
+    var r = story.getBoundingClientRect(), vh = innerHeight;
+    var start = vh * 0.78, span = r.height - vh * 0.35;
+    var p = reduce ? 1 : clamp((start - r.top) / Math.max(span, 1), 0, 1);
+    for (var i = 0; i < parts.length; i++) {
+      var at = parseFloat(parts[i].getAttribute('data-at'));
+      parts[i].classList.toggle('off', p < at);
+    }
+  }
+
+  function update() {
+    var y = scrollY, vh = innerHeight;
+    var max = document.documentElement.scrollHeight - vh;
+    bar.style.setProperty('--read', max > 0 ? (y / max).toFixed(4) : 0);
+    if (!reduce) {
+      var h = cover.offsetHeight;
+      cover.style.setProperty('--hp', clamp(y / (h * 0.72), 0, 1).toFixed(4));
+    }
+    sheet(); draw();
+    queued = false;
+  }
+  var queued = false;
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
+
+  /* --- pointer depth on the cover (fine pointers only, never locked) --- */
+  if (fine && !reduce) {
+    var tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+    cover.addEventListener('pointermove', function (e) {
+      tx = (e.clientX / innerWidth) * 2 - 1; ty = (e.clientY / innerHeight) * 2 - 1;
+      if (!running) { running = true; requestAnimationFrame(step); }
+    });
+    cover.addEventListener('pointerleave', function () { tx = 0; ty = 0; if (!running) { running = true; requestAnimationFrame(step); } });
+    function step() {
+      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+      cover.style.setProperty('--mx', cx.toFixed(4)); cover.style.setProperty('--my', cy.toFixed(4));
+      if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) requestAnimationFrame(step); else running = false;
+    }
+  }
+
+  /* --- real figures, counted once, formatted the Vietnamese way --- */
+  var nums = [].slice.call(document.querySelectorAll('[data-n]'));
+  var fmt = function (n) { return Math.round(n).toLocaleString('vi-VN'); };
+  if (!reduce && 'IntersectionObserver' in window) {
+    nums.forEach(function (el) { el.textContent = '0'; });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var el = en.target, to = +el.getAttribute('data-n'), t0 = performance.now(), ms = 1500;
+        (function tick(t) {
+          var k = clamp((t - t0) / ms, 0, 1), e = 1 - Math.pow(1 - k, 3);
+          el.textContent = fmt(to * e);
+          if (k < 1) requestAnimationFrame(tick);
+        })(t0);
+      });
+    }, { threshold: 0.5 });
+    nums.forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
 </body>
 </html>
